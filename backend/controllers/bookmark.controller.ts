@@ -82,3 +82,32 @@ export const IncrementVisitedCount = async (req : Request, res : Response) => {
     const updateVisitedCount = await prisma.bookmark.update({where: {userId: userId, id: bookmarkId}, data: {visitedCount: currentVisitedCount + 1}});
     return res.status(200).json({message: "Incremented Visited Count", bookmark: updateVisitedCount});
 }
+
+export const GetBookmarksGivenSearchValue = async (req : Request, res : Response) => {
+    const userId = (req as any).userId;
+    const searchValue = (req as any).query.search;
+
+    const bookmarks = await prisma.bookmark.findMany({
+        where: {
+            userId: userId,
+            ...(searchValue && {
+                OR: [
+                    {
+                        title: {
+                            contains: searchValue,
+                            mode: "insensitive"
+                        }
+                    },
+                    {
+                        description: {
+                            contains: searchValue,
+                            mode: "insensitive"
+                        }
+                    }
+                ]
+            })
+        }
+    });
+
+    return res.status(200).json({bookmarks});
+}
