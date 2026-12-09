@@ -20,7 +20,7 @@ const Signup = () => {
 
   return (
     <div className="w-full min-h-lvh flex flex-col justify-center items-center gap-4">
-        <div className="flex flex-col items-center justify-center gap-6 w-1/5 md:w-1/2 sm:w-full px-6 py-8 inset-shadow-sm inset-shadow-neutral-200">
+        <div className="flex flex-col items-center justify-center gap-6 lg:w-1/5 md:w-1/2 sm:w-full px-6 py-8 inset-shadow-sm inset-shadow-neutral-200">
             <p className="text-2xl font-bold">Create Account</p>
             <input type="text" placeholder="username" className="border-b-gray-800 outline-none p-2 w-full shadow-lg" value={username} onChange={(e : React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)} />
             <input type="password" placeholder="password" className="border-b-gray-800 outline-none p-2 w-full shadow-lg" value={password} onChange={(e : React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} />
