@@ -1,18 +1,20 @@
-import axios from "axios";
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { api } from "../lib/api";
 
 const Signup = () => {
     const [username, setUsername] = useState<string>("");
     const [password, setPassword] = useState<string>("");
+
+    const navigate = useNavigate();
 
     const handleFormSubmit = async (e : React.MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
       if(!username || !password) alert("All fields are required.");
 
       try {
-        const response = await axios.post("http://localhost:3000/signup", {username, password});
-        console.log(response);
+        await api.post("/signup", {username, password});
+        navigate("/signin");
       } catch (error) {
         console.log(error);
       }
